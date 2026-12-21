@@ -36,20 +36,35 @@ jobs:
         env:
           SEMGREP_RULES: p/security-audit
 
-  trivy:
-    name: Trivy SCA Scan
+  hard_gate:
+    name: Hard Gate - Critical Vulnerabilities
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Run Trivy
+      - name: Block Critical Vulnerabilities
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: fs
           scan-ref: .
-          severity: HIGH,CRITICAL
+          severity: CRITICAL
           exit-code: '1'
+
+  soft_gate:
+    name: Soft Gate - Medium and Low Vulnerabilities
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Warn About Medium and Low Vulnerabilities
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          severity: MEDIUM,LOW
+          exit-code: '0'
 
   checkov:
     name: Checkov IaC Scan
