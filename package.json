@@ -17,5 +17,8 @@
   "bugs": {
     "url": "https://github.com/Milko360/Secure-Pipeline-Assignment-TTBR-277-17/issues"
   },
-  "homepage": "https://github.com/Milko360/Secure-Pipeline-Assignment-TTBR-277-17#readme"
+  "homepage": "https://github.com/Milko360/Secure-Pipeline-Assignment-TTBR-277-17#readme",
+  "dependencies": {
+    "lodash": "^4.17.15"
+  }
 }
