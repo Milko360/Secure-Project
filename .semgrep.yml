@@ -1,0 +1,7 @@
+rules:
+  - id: detect-dangerous-eval
+    languages:
+      - javascript
+    message: Avoid using eval() with untrusted input.
+    severity: ERROR
+    pattern: eval(...)

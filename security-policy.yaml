@@ -1,0 +1,21 @@
+# Security Policy Configuration
+
+security_policy:
+  name: Secure Pipeline Policy
+
+  hard_gate:
+    severity:
+      - CRITICAL
+    action: fail
+
+  soft_gate:
+    severity:
+      - MEDIUM
+      - LOW
+    action: warn
+
+  exceptions:
+    - vulnerability: CVE-2023-44487
+      action: ignore
+      reason: Temporary exception for an accepted vulnerability risk.
+      expires: "2027-01-20"
