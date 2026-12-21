@@ -35,7 +35,9 @@ jobs:
       - name: Run Semgrep
         uses: returntocorp/semgrep-action@v1
         env:
-          SEMGREP_RULES: p/security-audit
+          SEMGREP_RULES: >-
+  p/security-audit
+  .semgrep.yml
 
   trivy:
     name: Trivy SCA Scan
