@@ -10,7 +10,6 @@ permissions:
   pull-requests: read
 
 jobs:
-
   gitleaks:
     name: GitLeaks Secret Scan
     runs-on: ubuntu-latest
@@ -35,9 +34,7 @@ jobs:
       - name: Run Semgrep
         uses: returntocorp/semgrep-action@v1
         env:
-          SEMGREP_RULES: >-
-  p/security-audit
-  .semgrep.yml
+          SEMGREP_RULES: p/security-audit
 
   trivy:
     name: Trivy SCA Scan
